@@ -1,0 +1,30 @@
+Class,Field,Test Case Description,Test Value,Technique,Valid/Invalid
+Payment,paymentId,BVA - below min (0),0,BVA: below min,Invalid
+Payment,paymentId,BVA - at min (1),1,BVA: at min,Valid
+Payment,paymentId,BVA - above min (2),2,BVA: above min,Valid
+Payment,paymentId,EP - typical,5001,EP: mid range,Valid
+Payment,paymentId,EP - zero,0,EP: zero,Invalid
+Payment,paymentId,EP - negative,-1,EP: negative,Invalid
+Payment,paymentId,EP - non-integer,P-001,EP: non-numeric,Invalid
+Payment,amount,BVA - below min (-0.01),-0.01,BVA: below min,Invalid
+Payment,amount,BVA - at min (0),0,BVA: at zero,Invalid
+Payment,amount,BVA - just above min (0.01),0.01,BVA: above min,Valid
+Payment,amount,EP - typical (1500.00),1500.00,EP: mid range,Valid
+Payment,amount,EP - with 10% discount (e.g. 1350.00),1350.00,EP: discounted,Valid
+Payment,amount,BVA - below max (49999.99),49999.99,BVA: below max,Valid
+Payment,amount,BVA - at max (50000),50000,BVA: at max,Valid
+Payment,amount,BVA - above max (50000.01),50000.01,BVA: above max,Invalid
+Payment,amount,EP - negative,-200.00,EP: negative,Invalid
+Payment,amount,EP - string,free,EP: non-numeric,Invalid
+Payment,method,Valid - Credit Card,Credit Card,EP: valid method,Valid
+Payment,method,Valid - Debit Card,Debit Card,EP: valid method,Valid
+Payment,method,Valid - PayPal,PayPal,EP: valid method,Valid
+Payment,method,Valid - Bank Transfer,Bank Transfer,EP: valid method,Valid
+Payment,method,Invalid - empty,,EP: empty,Invalid
+Payment,method,Invalid - unknown,Barter,EP: unknown method,Invalid
+Payment,method,Invalid - numeric,123,EP: numeric,Invalid
+Payment,isDiscounted,Valid - True (loyalty),True,EP: loyal guest,Valid
+Payment,isDiscounted,Valid - False,False,EP: non-loyal,Valid
+Payment,isDiscounted,Invalid - string,yes,EP: non-boolean,Invalid
+Payment,isDiscounted,Invalid - numeric,1,EP: integer,Invalid
+Payment,isDiscounted,Invalid - empty,,EP: empty,Invalid

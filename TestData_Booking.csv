@@ -1,0 +1,33 @@
+Class,Field,Test Case Description,Test Value,Technique,Valid/Invalid
+Booking,bookingId,BVA - below min (0),0,BVA: below min,Invalid
+Booking,bookingId,BVA - at min (1),1,BVA: at min,Valid
+Booking,bookingId,BVA - above min (2),2,BVA: above min,Valid
+Booking,bookingId,EP - typical,1001,EP: mid range,Valid
+Booking,bookingId,EP - zero,0,EP: zero,Invalid
+Booking,bookingId,EP - negative,-1,EP: negative,Invalid
+Booking,bookingId,EP - string,B#001,EP: non-int,Invalid
+Booking,guestCount,BVA - below min (0),0,BVA: below min,Invalid
+Booking,guestCount,BVA - at min (1),1,BVA: at min,Valid
+Booking,guestCount,BVA - above min (2),2,BVA: above min,Valid
+Booking,guestCount,EP - typical (5),5,EP: mid range,Valid
+Booking,guestCount,BVA - below max (9),9,BVA: below max,Valid
+Booking,guestCount,BVA - at max (10),10,BVA: at max,Valid
+Booking,guestCount,BVA - above max (11),11,BVA: above max,Invalid
+Booking,guestCount,EP - zero,0,EP: zero,Invalid
+Booking,guestCount,EP - float,2.5,EP: non-int,Invalid
+Booking,guestCount,EP - negative,-3,EP: negative,Invalid
+Booking,guestCount,EP - string,two,EP: non-numeric,Invalid
+Booking,dates,Valid - future range,2025-06-01 to 2025-06-07,EP: valid future dates,Valid
+Booking,dates,Valid - same-day check-out,2025-06-01 to 2025-06-02,EP: 1-night minimum,Valid
+Booking,dates,Invalid - past dates,2020-01-01 to 2020-01-07,EP: past date range,Invalid
+Booking,dates,Invalid - checkout before checkin,2025-06-07 to 2025-06-01,EP: reversed range,Invalid
+Booking,dates,Invalid - same day in=out,2025-06-01 to 2025-06-01,BVA: zero-night stay,Invalid
+Booking,dates,Invalid - wrong format,01/06/2025 - 07/06/2025,EP: wrong format,Invalid
+Booking,dates,Invalid - empty,,EP: empty,Invalid
+Booking,status,Valid - Pending,Pending,EP: valid status,Valid
+Booking,status,Valid - Confirmed,Confirmed,EP: valid status,Valid
+Booking,status,Valid - Cancelled,Cancelled,EP: valid status,Valid
+Booking,status,Valid - Completed,Completed,EP: valid status,Valid
+Booking,status,Invalid - unknown,Waiting,EP: unknown status,Invalid
+Booking,status,Invalid - empty,,EP: empty,Invalid
+Booking,status,Invalid - numeric,1,EP: numeric,Invalid

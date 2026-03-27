@@ -1,0 +1,20 @@
+Class,Field,Test Case Description,Test Value,Technique,Valid/Invalid
+User,name,Valid - typical,Alice Johnson,EP: non-empty string,Valid
+User,name,Valid - single char,A,BVA: min length,Valid
+User,name,Valid - max typical,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,BVA: long name,Valid
+User,name,Invalid - empty,,EP: empty string,Invalid
+User,name,Invalid - null,NULL,EP: null value,Invalid
+User,name,Invalid - numbers only,12345,EP: non-alpha,Invalid
+User,name,Invalid - special chars,@#$%^,EP: special chars,Invalid
+User,email,Valid - standard,alice@example.com,EP: valid format,Valid
+User,email,Valid - subdomain,alice@mail.example.co.uk,EP: subdomain,Valid
+User,email,Invalid - no @,aliceexample.com,EP: missing @,Invalid
+User,email,Invalid - no domain,alice@,EP: missing domain,Invalid
+User,email,Invalid - empty,,EP: empty,Invalid
+User,email,Invalid - spaces,alice @example.com,EP: whitespace,Invalid
+User,phone,Valid - local format,0501234567,EP: 10-digit,Valid
+User,phone,Valid - intl format,+966501234567,EP: intl prefix,Valid
+User,phone,Invalid - too short,050123,BVA: below min digits,Invalid
+User,phone,Invalid - letters,05012ABCDE,EP: non-numeric,Invalid
+User,phone,Invalid - empty,,EP: empty,Invalid
+User,phone,Invalid - special chars,+966-abc-xyz,EP: mixed invalid,Invalid

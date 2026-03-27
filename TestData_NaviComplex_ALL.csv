@@ -1,0 +1,148 @@
+Class,Field,Test Case Description,Test Value,Technique,Valid/Invalid
+User,name,Valid - typical,Alice Johnson,EP: non-empty string,Valid
+User,name,Valid - single char,A,BVA: min length,Valid
+User,name,Valid - max typical,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,BVA: long name,Valid
+User,name,Invalid - empty,,EP: empty string,Invalid
+User,name,Invalid - null,NULL,EP: null value,Invalid
+User,name,Invalid - numbers only,12345,EP: non-alpha,Invalid
+User,name,Invalid - special chars,@#$%^,EP: special chars,Invalid
+User,email,Valid - standard,alice@example.com,EP: valid format,Valid
+User,email,Valid - subdomain,alice@mail.example.co.uk,EP: subdomain,Valid
+User,email,Invalid - no @,aliceexample.com,EP: missing @,Invalid
+User,email,Invalid - no domain,alice@,EP: missing domain,Invalid
+User,email,Invalid - empty,,EP: empty,Invalid
+User,email,Invalid - spaces,alice @example.com,EP: whitespace,Invalid
+User,phone,Valid - local format,0501234567,EP: 10-digit,Valid
+User,phone,Valid - intl format,+966501234567,EP: intl prefix,Valid
+User,phone,Invalid - too short,050123,BVA: below min digits,Invalid
+User,phone,Invalid - letters,05012ABCDE,EP: non-numeric,Invalid
+User,phone,Invalid - empty,,EP: empty,Invalid
+User,phone,Invalid - special chars,+966-abc-xyz,EP: mixed invalid,Invalid
+GuestProfile,username,Valid - typical,alice99,EP: alphanumeric,Valid
+GuestProfile,username,Valid - min length (3),ali,BVA: at min,Valid
+GuestProfile,username,Valid - just above min,alic,BVA: above min,Valid
+GuestProfile,username,Invalid - below min (2),al,BVA: below min,Invalid
+GuestProfile,username,Valid - max length (20),aaaaaaaaaaaaaaaaaaaa,BVA: at max,Valid
+GuestProfile,username,Invalid - above max (21),aaaaaaaaaaaaaaaaaaaaa,BVA: above max,Invalid
+GuestProfile,username,Invalid - empty,,EP: empty,Invalid
+GuestProfile,username,Invalid - spaces,alice johnson,EP: whitespace,Invalid
+GuestProfile,password,Valid - strong,P@ssw0rd!,EP: mixed chars,Valid
+GuestProfile,password,Valid - min 8 chars,Abcd1234,BVA: at min,Valid
+GuestProfile,password,Valid - above min (9),Abcd12345,BVA: above min,Valid
+GuestProfile,password,Invalid - below min (7),Abcd123,BVA: below min,Invalid
+GuestProfile,password,Invalid - empty,,EP: empty,Invalid
+GuestProfile,password,Invalid - no uppercase,password1,EP: no uppercase,Invalid
+GuestProfile,password,Invalid - spaces only,        ,EP: blank,Invalid
+GuestProfile,loyaltyStatus,Valid - true,True,EP: boolean true,Valid
+GuestProfile,loyaltyStatus,Valid - false,False,EP: boolean false,Valid
+GuestProfile,loyaltyStatus,Invalid - string,yes,EP: non-boolean,Invalid
+GuestProfile,loyaltyStatus,Invalid - integer,1,EP: integer not bool,Invalid
+GuestProfile,loyaltyStatus,Invalid - empty,,EP: empty,Invalid
+Room,roomId,BVA - below min (0),0,BVA: below min,Invalid
+Room,roomId,BVA - at min (1),1,BVA: at min,Valid
+Room,roomId,BVA - above min (2),2,BVA: above min,Valid
+Room,roomId,EP - typical valid,150,EP: mid range,Valid
+Room,roomId,EP - zero,0,EP: zero,Invalid
+Room,roomId,EP - negative,-5,EP: negative,Invalid
+Room,roomId,EP - float,1.5,EP: non-integer,Invalid
+Room,roomId,EP - string,ABC,EP: non-numeric,Invalid
+Room,price,BVA - below min (-0.01),-0.01,BVA: below min,Invalid
+Room,price,BVA - at min (0),0,BVA: at min=0,Invalid
+Room,price,BVA - just above min (0.01),0.01,BVA: above min,Valid
+Room,price,EP - typical valid (500.00),500.00,EP: mid range,Valid
+Room,price,BVA - just below max (9999.99),9999.99,BVA: below max,Valid
+Room,price,BVA - at max (10000),10000,BVA: at max,Valid
+Room,price,BVA - above max (10000.01),10000.01,BVA: above max,Invalid
+Room,price,EP - negative,-100.0,EP: negative,Invalid
+Room,price,EP - string,free,EP: non-numeric,Invalid
+Room,roomType,Valid - Studio,Studio,EP: valid type,Valid
+Room,roomType,Valid - 1BR,1 Bedroom,EP: valid type,Valid
+Room,roomType,Valid - 2BR,2 Bedroom,EP: valid type,Valid
+Room,roomType,Valid - Penthouse,Penthouse,EP: valid type,Valid
+Room,roomType,Invalid - empty,,EP: empty,Invalid
+Room,roomType,Invalid - numeric,123,EP: numeric as type,Invalid
+Room,roomType,Invalid - unknown,Warehouse,EP: unknown type,Invalid
+Room,availability,Valid - True,True,EP: boolean,Valid
+Room,availability,Valid - False,False,EP: boolean,Valid
+Room,availability,Invalid - string,available,EP: non-boolean,Invalid
+Room,availability,Invalid - empty,,EP: empty,Invalid
+Booking,bookingId,BVA - below min (0),0,BVA: below min,Invalid
+Booking,bookingId,BVA - at min (1),1,BVA: at min,Valid
+Booking,bookingId,BVA - above min (2),2,BVA: above min,Valid
+Booking,bookingId,EP - typical,1001,EP: mid range,Valid
+Booking,bookingId,EP - zero,0,EP: zero,Invalid
+Booking,bookingId,EP - negative,-1,EP: negative,Invalid
+Booking,bookingId,EP - string,B#001,EP: non-int,Invalid
+Booking,guestCount,BVA - below min (0),0,BVA: below min,Invalid
+Booking,guestCount,BVA - at min (1),1,BVA: at min,Valid
+Booking,guestCount,BVA - above min (2),2,BVA: above min,Valid
+Booking,guestCount,EP - typical (5),5,EP: mid range,Valid
+Booking,guestCount,BVA - below max (9),9,BVA: below max,Valid
+Booking,guestCount,BVA - at max (10),10,BVA: at max,Valid
+Booking,guestCount,BVA - above max (11),11,BVA: above max,Invalid
+Booking,guestCount,EP - zero,0,EP: zero,Invalid
+Booking,guestCount,EP - float,2.5,EP: non-int,Invalid
+Booking,guestCount,EP - negative,-3,EP: negative,Invalid
+Booking,guestCount,EP - string,two,EP: non-numeric,Invalid
+Booking,dates,Valid - future range,2025-06-01 to 2025-06-07,EP: valid future dates,Valid
+Booking,dates,Valid - same-day check-out,2025-06-01 to 2025-06-02,EP: 1-night minimum,Valid
+Booking,dates,Invalid - past dates,2020-01-01 to 2020-01-07,EP: past date range,Invalid
+Booking,dates,Invalid - checkout before checkin,2025-06-07 to 2025-06-01,EP: reversed range,Invalid
+Booking,dates,Invalid - same day in=out,2025-06-01 to 2025-06-01,BVA: zero-night stay,Invalid
+Booking,dates,Invalid - wrong format,01/06/2025 - 07/06/2025,EP: wrong format,Invalid
+Booking,dates,Invalid - empty,,EP: empty,Invalid
+Booking,status,Valid - Pending,Pending,EP: valid status,Valid
+Booking,status,Valid - Confirmed,Confirmed,EP: valid status,Valid
+Booking,status,Valid - Cancelled,Cancelled,EP: valid status,Valid
+Booking,status,Valid - Completed,Completed,EP: valid status,Valid
+Booking,status,Invalid - unknown,Waiting,EP: unknown status,Invalid
+Booking,status,Invalid - empty,,EP: empty,Invalid
+Booking,status,Invalid - numeric,1,EP: numeric,Invalid
+Payment,paymentId,BVA - below min (0),0,BVA: below min,Invalid
+Payment,paymentId,BVA - at min (1),1,BVA: at min,Valid
+Payment,paymentId,BVA - above min (2),2,BVA: above min,Valid
+Payment,paymentId,EP - typical,5001,EP: mid range,Valid
+Payment,paymentId,EP - zero,0,EP: zero,Invalid
+Payment,paymentId,EP - negative,-1,EP: negative,Invalid
+Payment,paymentId,EP - non-integer,P-001,EP: non-numeric,Invalid
+Payment,amount,BVA - below min (-0.01),-0.01,BVA: below min,Invalid
+Payment,amount,BVA - at min (0),0,BVA: at zero,Invalid
+Payment,amount,BVA - just above min (0.01),0.01,BVA: above min,Valid
+Payment,amount,EP - typical (1500.00),1500.00,EP: mid range,Valid
+Payment,amount,EP - with 10% discount (e.g. 1350.00),1350.00,EP: discounted,Valid
+Payment,amount,BVA - below max (49999.99),49999.99,BVA: below max,Valid
+Payment,amount,BVA - at max (50000),50000,BVA: at max,Valid
+Payment,amount,BVA - above max (50000.01),50000.01,BVA: above max,Invalid
+Payment,amount,EP - negative,-200.00,EP: negative,Invalid
+Payment,amount,EP - string,free,EP: non-numeric,Invalid
+Payment,method,Valid - Credit Card,Credit Card,EP: valid method,Valid
+Payment,method,Valid - Debit Card,Debit Card,EP: valid method,Valid
+Payment,method,Valid - PayPal,PayPal,EP: valid method,Valid
+Payment,method,Valid - Bank Transfer,Bank Transfer,EP: valid method,Valid
+Payment,method,Invalid - empty,,EP: empty,Invalid
+Payment,method,Invalid - unknown,Barter,EP: unknown method,Invalid
+Payment,method,Invalid - numeric,123,EP: numeric,Invalid
+Payment,isDiscounted,Valid - True (loyalty),True,EP: loyal guest,Valid
+Payment,isDiscounted,Valid - False,False,EP: non-loyal,Valid
+Payment,isDiscounted,Invalid - string,yes,EP: non-boolean,Invalid
+Payment,isDiscounted,Invalid - numeric,1,EP: integer,Invalid
+Payment,isDiscounted,Invalid - empty,,EP: empty,Invalid
+Cancellation,cancellationDate,Valid - today,2025-06-01,EP: valid date,Valid
+Cancellation,cancellationDate,Valid - future,2025-12-31,EP: future date,Valid
+Cancellation,cancellationDate,Invalid - past,2019-01-01,EP: very old date,Invalid
+Cancellation,cancellationDate,Invalid - wrong format,01-06-2025,EP: wrong format,Invalid
+Cancellation,cancellationDate,Invalid - text,tomorrow,EP: text not date,Invalid
+Cancellation,cancellationDate,Invalid - empty,,EP: empty,Invalid
+Cancellation,cancellationDate,BVA - Feb 28 (non-leap),2025-02-28,BVA: end of Feb,Valid
+Cancellation,cancellationDate,BVA - Feb 29 (non-leap),2025-02-29,BVA: invalid leap,Invalid
+Cancellation,cancellationDate,BVA - Feb 29 (leap year),2024-02-29,BVA: valid leap,Valid
+Cancellation,refundAmount,BVA - below 0 (-0.01),-0.01,BVA: below min,Invalid
+Cancellation,refundAmount,BVA - at 0 (0),0,BVA: at zero,Valid
+Cancellation,refundAmount,BVA - just above 0 (0.01),0.01,BVA: above min,Valid
+Cancellation,refundAmount,EP - partial refund (750.00),750.00,EP: partial,Valid
+Cancellation,refundAmount,EP - full refund (1500.00),1500.00,EP: full refund,Valid
+Cancellation,refundAmount,BVA - below max (49999.99),49999.99,BVA: below max,Valid
+Cancellation,refundAmount,BVA - at max (50000),50000,BVA: at max,Valid
+Cancellation,refundAmount,BVA - above max (50000.01),50000.01,BVA: above max,Invalid
+Cancellation,refundAmount,EP - negative,-50.00,EP: negative,Invalid
+Cancellation,refundAmount,EP - string,full,EP: non-numeric,Invalid

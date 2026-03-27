@@ -1,0 +1,29 @@
+Class,Field,Test Case Description,Test Value,Technique,Valid/Invalid
+Room,roomId,BVA - below min (0),0,BVA: below min,Invalid
+Room,roomId,BVA - at min (1),1,BVA: at min,Valid
+Room,roomId,BVA - above min (2),2,BVA: above min,Valid
+Room,roomId,EP - typical valid,150,EP: mid range,Valid
+Room,roomId,EP - zero,0,EP: zero,Invalid
+Room,roomId,EP - negative,-5,EP: negative,Invalid
+Room,roomId,EP - float,1.5,EP: non-integer,Invalid
+Room,roomId,EP - string,ABC,EP: non-numeric,Invalid
+Room,price,BVA - below min (-0.01),-0.01,BVA: below min,Invalid
+Room,price,BVA - at min (0),0,BVA: at min=0,Invalid
+Room,price,BVA - just above min (0.01),0.01,BVA: above min,Valid
+Room,price,EP - typical valid (500.00),500.00,EP: mid range,Valid
+Room,price,BVA - just below max (9999.99),9999.99,BVA: below max,Valid
+Room,price,BVA - at max (10000),10000,BVA: at max,Valid
+Room,price,BVA - above max (10000.01),10000.01,BVA: above max,Invalid
+Room,price,EP - negative,-100.0,EP: negative,Invalid
+Room,price,EP - string,free,EP: non-numeric,Invalid
+Room,roomType,Valid - Studio,Studio,EP: valid type,Valid
+Room,roomType,Valid - 1BR,1 Bedroom,EP: valid type,Valid
+Room,roomType,Valid - 2BR,2 Bedroom,EP: valid type,Valid
+Room,roomType,Valid - Penthouse,Penthouse,EP: valid type,Valid
+Room,roomType,Invalid - empty,,EP: empty,Invalid
+Room,roomType,Invalid - numeric,123,EP: numeric as type,Invalid
+Room,roomType,Invalid - unknown,Warehouse,EP: unknown type,Invalid
+Room,availability,Valid - True,True,EP: boolean,Valid
+Room,availability,Valid - False,False,EP: boolean,Valid
+Room,availability,Invalid - string,available,EP: non-boolean,Invalid
+Room,availability,Invalid - empty,,EP: empty,Invalid

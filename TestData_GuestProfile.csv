@@ -1,0 +1,21 @@
+Class,Field,Test Case Description,Test Value,Technique,Valid/Invalid
+GuestProfile,username,Valid - typical,alice99,EP: alphanumeric,Valid
+GuestProfile,username,Valid - min length (3),ali,BVA: at min,Valid
+GuestProfile,username,Valid - just above min,alic,BVA: above min,Valid
+GuestProfile,username,Invalid - below min (2),al,BVA: below min,Invalid
+GuestProfile,username,Valid - max length (20),aaaaaaaaaaaaaaaaaaaa,BVA: at max,Valid
+GuestProfile,username,Invalid - above max (21),aaaaaaaaaaaaaaaaaaaaa,BVA: above max,Invalid
+GuestProfile,username,Invalid - empty,,EP: empty,Invalid
+GuestProfile,username,Invalid - spaces,alice johnson,EP: whitespace,Invalid
+GuestProfile,password,Valid - strong,P@ssw0rd!,EP: mixed chars,Valid
+GuestProfile,password,Valid - min 8 chars,Abcd1234,BVA: at min,Valid
+GuestProfile,password,Valid - above min (9),Abcd12345,BVA: above min,Valid
+GuestProfile,password,Invalid - below min (7),Abcd123,BVA: below min,Invalid
+GuestProfile,password,Invalid - empty,,EP: empty,Invalid
+GuestProfile,password,Invalid - no uppercase,password1,EP: no uppercase,Invalid
+GuestProfile,password,Invalid - spaces only,        ,EP: blank,Invalid
+GuestProfile,loyaltyStatus,Valid - true,True,EP: boolean true,Valid
+GuestProfile,loyaltyStatus,Valid - false,False,EP: boolean false,Valid
+GuestProfile,loyaltyStatus,Invalid - string,yes,EP: non-boolean,Invalid
+GuestProfile,loyaltyStatus,Invalid - integer,1,EP: integer not bool,Invalid
+GuestProfile,loyaltyStatus,Invalid - empty,,EP: empty,Invalid
